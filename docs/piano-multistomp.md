@@ -138,9 +138,9 @@ Proposta, primo passo del lavoro: un solo elenco `site/pedals.js` (id, nome, tip
 
 ## 14. Pedal manager in sola lettura per i beta (2026-11-17)
 
-- `site/pedal-reader.js` e `pedal-reader.css`, pagine `ms-200d/pedal-manager.html` e `ms-80ir/pedal-manager.html`: connessione USB, lettura di tutte le memorie (nome dal PTCF, effetti per nome dove l'ID è noto, altrimenti `ID 0x…`), backup grezzi nel browser (ultimi 5, `<id>-usb-backups`), download `.zptc` e JSON. Nessuna scrittura, nessun My patches né Patch builder: il formato dei patch di questi pedali non è verificato su hardware. Test: `tools/pedal-reader-test.mjs` (pedale simulato, verifica anche che nessun comando di scrittura parta).
+- `site/pedal-reader.js` e `pedal-reader.css`, pagine `ms-200d/pedal-manager.html` e `ms-80ir/pedal-manager.html`: connessione USB, lettura di tutte le memorie (nome dal PTCF, effetti per nome dove l'ID è noto, altrimenti `ID 0x…`), backup grezzi nel browser (ultimi 5, `<id>-usb-backups`), download `.zptc` e JSON. L'MS-200D+ ha inoltre una scrittura sperimentale di una sola memoria: backup automatico, conferma, comando singolo e read-back byte per byte; l'MS-80IR+ resta in sola lettura. Nessun My patches né Patch builder: il formato dei patch di questi pedali non è verificato su hardware. Test: `tools/pedal-reader-test.mjs` (pedale simulato, verifica lettura, backup, assenza di scrittura sull'MS-80IR+ e scrittura controllata sull'MS-200D+).
 - MS-80IR+: `firmware-data.js` ha 40 effetti su 41 (zoom-zt2); l'IR resta senza ID.
-- Per andare oltre (scrittura, My patches, builder) serve un export `.zptc` e una lettura da un pedale vero.
+- Per andare oltre (My patches, builder e scrittura verificata in produzione) serve un export `.zptc`, una lettura e una scrittura con ripristino su un pedale vero.
 
 ## 15. Funzioni che si potrebbero implementare (2026-11-18)
 

@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Own a ZOOM MS-200D+ drive pedal? A few short checks at home would help the studio (beta): the effects of the factory patches over USB, patches with known effects, the Processor percentage and the order of two effects." />
+    <meta name="description" content="Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled." />
     <link rel="canonical" href="https://zoommultistompstudio.tongatron.org/ms-200d/help.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZOOM MultiStomp Studio" />
     <meta property="og:title" content="Help us test the ZOOM MS-200D+: short checks for owners of the pedal | MultiStomp Studio" />
-    <meta property="og:description" content="Own a ZOOM MS-200D+ drive pedal? A few short checks at home would help the studio (beta): the effects of the factory patches over USB, patches with known effects, the Processor percentage and the order of two effects." />
+    <meta property="og:description" content="Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled." />
     <meta property="og:url" content="https://zoommultistompstudio.tongatron.org/ms-200d/help.html" />
     <meta property="og:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
     <meta property="og:image:alt" content="ZOOM MultiStomp STUDIO: build patches, save presets, load to the pedal. A favorites list and the Patch Editor for the MS-60B+, MS-50G+ and MS-70CDR+, and effects lists for the MS-200D+, MS-80IR+ and MS-90LP+." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Help us test the ZOOM MS-200D+: short checks for owners of the pedal | MultiStomp Studio" />
-    <meta name="twitter:description" content="Own a ZOOM MS-200D+ drive pedal? A few short checks at home would help the studio (beta): the effects of the factory patches over USB, patches with known effects, the Processor percentage and the order of two effects." />
+    <meta name="twitter:description" content="Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled." />
     <meta name="twitter:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta name="theme-color" content="#0d1117" />
     <title>Help us test the ZOOM MS-200D+: short checks for owners of the pedal | MultiStomp Studio</title>
@@ -64,7 +64,8 @@
         <div class="Box-header"><h1 class="Box-title" id="doc-title">Help us test</h1></div>
         <div class="fs-pane-body" tabindex="0" aria-label="Help us test">
           <article class="markdown-body" id="doc">
-            <p>The MS-200D+ pages are built from the official ZOOM Effects List, Patch Memory List and manual. Two things cannot be known without the pedal: the ID of most of its effects, and how its patches are stored. That is why there is no Patch builder yet. The <a href="pedal-manager.html">Pedal manager</a> can already read the memories over USB; it never writes to the pedal.</p>
+            <p>The MS-200D+ pages are built from the official ZOOM Effects List, Patch Memory List and manual. Two things still need to be checked on real hardware: the ID of most of its effects, and how its patches are stored. That is why there is no Patch builder yet.</p>
+            <p>The <a href="pedal-manager.html">Pedal manager</a> can read the memories over USB and keep raw backups in your browser. It now has an explicitly experimental write mode: it accepts one local <code>.zptc</code> file, writes one selected memory only, after a backup and a confirmation, then reads the memory back and compares it byte by byte. It never offers bulk writing.</p>
             <p>Nobody is expected to do everything, and any single check helps. If you have the pedal, write to us with the time you could give: we organise the checks together, according to the time you have.</p>
             <p><button class="btn btn-primary" type="button" id="contact-us" data-report="contact" data-intro="Tell us how much time you could give to the MS-200D+ tests: we organise them together, according to the time you have.">Contact us</button></p>
             <p class="field-hint">The form asks for an email address so we can reply; the files come by email, as a reply.</p>
@@ -76,22 +77,24 @@
                 <tbody>
                   <tr><td><a href="#preparation">Preparation</a></td><td>The versions, and a backup of your patches</td><td>5 min</td><td>Versions</td></tr>
                   <tr><td><a href="#test-1">1. Read every memory</a></td><td>Whether reading over USB works, and the effects of the 250 memories, to match with the Patch Memory List</td><td>15 min</td><td>1 backup file (.json)</td></tr>
-                  <tr><td><a href="#test-2">2. Patches with known effects</a></td><td>The IDs of effects we do not know yet</td><td>5 min per patch</td><td>.zptc files named after their effects</td></tr>
-                  <tr><td><a href="#test-3">3. Processor percentage</a></td><td>Whether the processing load of a patch can be estimated</td><td>10 min</td><td>Three percentages</td></tr>
-                  <tr><td><a href="#test-4">4. Two effects together</a></td><td>Where the order of the two effects is stored</td><td>10 min</td><td>2 .zptc files</td></tr>
+                  <tr><td><a href="#test-2">2. Load a patch experimentally</a></td><td>Whether one backed-up or supplied patch can be written and read back unchanged</td><td>10 min</td><td>Result and MIDI log if it fails</td></tr>
+                  <tr><td><a href="#test-3">3. Compare one parameter</a></td><td>Which raw bytes change when one pedal parameter changes</td><td>10 min per change</td><td>Before/after files and the value shown on the pedal</td></tr>
+                  <tr><td><a href="#test-4">4. Patches with known effects</a></td><td>The IDs of effects we do not know yet</td><td>5 min per patch</td><td>.zptc files named after their effects</td></tr>
+                  <tr><td><a href="#test-5">5. Processor percentage and order</a></td><td>Whether processing load and the order of two effects can be decoded</td><td>10 min</td><td>Three percentages and 2 files</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><b>The short version:</b> preparation and check 1 take about 20 minutes, and check 1 alone would tell us the most.</p>
+            <p><b>The short version:</b> preparation and check 1 take about 20 minutes. If experimental writing is enabled for your test, checks 2 and 3 can be done without an iPhone or iPad. Check 1 alone would already tell us the most.</p>
 
             <h2 id="preparation">What it would take</h2>
             <ul>
               <li>The MS-200D+ and a USB data cable.</li>
               <li>For check 1, a computer with Chrome or Edge (the Pedal manager uses Web MIDI).</li>
-              <li>For checks 2–4, an iPhone or iPad with Handy Guitar Lab for MS-200D+: see the <a href="https://zoomcorp.com/media/documents/E_HandyGuitarLab_for_MS-200Dplus.pdf" target="_blank" rel="noreferrer">Handy Guitar Lab guide</a>.</li>
+              <li>For checks 4–5, an iPhone or iPad with Handy Guitar Lab for MS-200D+: see the <a href="https://zoomcorp.com/media/documents/E_HandyGuitarLab_for_MS-200Dplus.pdf" target="_blank" rel="noreferrer">Handy Guitar Lab guide</a>. The app is iOS/iPadOS only.</li>
               <li>The firmware version of the pedal (the <a href="https://zoomcorp.com/manuals/ms-200dplus-en/" target="_blank" rel="noreferrer">manual</a> says how to see it) and the version of the app.</li>
             </ul>
-            <p>Nothing on this site writes to the MS-200D+. Checks 2 and 4 save patches made in the app: use free memories, or back up your own patches first.</p>
+            <p>The experimental write mode accepts a local <code>.zptc</code> file or a supplied test patch, targets one readable memory, makes a backup first, asks for confirmation, writes once and performs a byte-for-byte read-back check. It does not offer bulk writing or silent automatic changes.</p>
+            <p>For every write test, use a memory you can sacrifice. Keep Handy Guitar Lab and other MIDI applications closed, use a data USB cable, and stop if the pedal or the page reports an error. The backup must remain available before trying anything else.</p>
 
             <h2 id="test-1">Check 1: read every memory</h2>
             <p><b>About 15 minutes.</b> On a computer, close Handy Guitar Lab and any other MIDI app, connect the pedal with the USB cable and open the <a href="pedal-manager.html">Pedal manager</a>.</p>
@@ -102,18 +105,36 @@
             </ol>
             <p>The memories of a pedal that was never changed hold the factory patches of the <a href="https://zoomcorp.com/media/documents/E_MS-200Dplus_Patchlist.pdf" target="_blank" rel="noreferrer">Patch Memory List</a>, so each effect in the file can be matched with its name. Memories you changed help too: tell us which ones, and which effects they hold.</p>
 
-            <h2 id="test-2">Check 2: patches with known effects</h2>
+            <h2 id="test-2">Check 2: load a patch experimentally</h2>
+            <p><b>About 10 minutes.</b> The experimental write mode is designed to test the USB write path, not to make the pedal generally editable.</p>
+            <ol>
+              <li>Read the memories and make a fresh backup of all of them.</li>
+              <li>Select a sacrificial memory and confirm that its current name is present in the backup.</li>
+              <li>Choose one supplied or previously downloaded <code>.zptc</code> file, review the source and target shown by the page, and confirm the single write.</li>
+              <li>Wait for the automatic read-back. The page must report an exact match; otherwise stop and restore the backup.</li>
+            </ol>
+            <p>This lets a tester without iOS test patch loading. It does not prove that the Patch builder can generate valid MS-200D+ patches: that comes only after the format and parameters have been decoded.</p>
+
+            <h2 id="test-3">Check 3: compare one parameter</h2>
+            <p><b>About 10 minutes per change.</b> This check can also be done without Handy Guitar Lab, using the controls on the pedal itself.</p>
+            <ol>
+              <li>Read and save a patch before changing anything.</li>
+              <li>Change one parameter on the pedal, and save it in the same sacrificial memory.</li>
+              <li>Read the memory again and save the after version.</li>
+              <li>Report the parameter name, the value before and after, and the two files. The site can then produce a raw byte-difference report.</li>
+            </ol>
+            <p>Change one value at a time. The first results are evidence about the format, not yet a promise that the builder understands that parameter.</p>
+
+            <h2 id="test-4">Check 4: patches with known effects</h2>
             <p><b>About 5 minutes per patch.</b> In Handy Guitar Lab, make a patch with two effects, save it, export it and name the file after the two effects, for example <code>EAGLE + KRAMPUS.zptc</code>.</p>
             <p>Each file gives us the IDs of two effects. Any effect helps; the ones that appear in no factory patch of the Patch Memory List help the most.</p>
 
-            <h2 id="test-3">Check 3: Processor percentage</h2>
+            <h2 id="test-5">Check 5: Processor percentage and order</h2>
             <p><b>About 10 minutes.</b> If Handy Guitar Lab shows how much of the pedal's processing a patch uses, note the effects and the percentage of three patches with different effects.</p>
-
-            <h2 id="test-4">Check 4: two effects together</h2>
             <p><b>About 10 minutes.</b> Make a patch with two effects and export it. Then swap the two effects in the app, or change how they are combined if the app offers it, and export the patch again under a second name. The two files show where the pedal stores the order of the effects.</p>
 
             <h2 id="results">What happens with the results</h2>
-            <p>The IDs go into the effects data of the site. With enough of them the MS-200D+ can get a Patch builder and My patches; writing to the pedal from the Pedal manager would come only after a test with a backup and a read-back on a real pedal, as for the MS-60B+.</p>
+            <p>The IDs, byte differences and hardware reports go into the effects data and codec of the site. With enough verified evidence the MS-200D+ can get a Patch builder and My patches. Writing from the Pedal manager will remain experimental until a real-pedal test confirms backup, write, read-back and restore behavior.</p>
           </article>
         </div>
       </section>
@@ -123,7 +144,7 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-11-23T15:59Z">Last update 23 November 2026 16:59 CET</time>
+      <time class="gh-updated" datetime="2026-11-28T18:26Z">Last update 28 November 2026 19:26 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal1-20261117"></script>

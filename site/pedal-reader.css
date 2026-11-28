@@ -1,8 +1,21 @@
-/* Read-only Pedal manager of the beta pedals (pedal-reader.js): three panes — connection and memories, effects, backups */
-.rd-main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
-.rd-pane-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
-.rd-connect { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); opacity: .9; }
+/* Read-only Pedal manager of the beta pedals (pedal-reader.js): the same connection, memory and detail layout as the full manager */
+.rd-main { grid-template-columns: minmax(260px, .85fr) minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.rd-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.rd-connect-box { min-height: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 16px; }
+.rd-pedal { width: 150px; height: auto; align-self: center; opacity: .2; filter: grayscale(1); transition: opacity .2s, filter .2s; }
+.rd-connect-box:has(.rd-connect.is-connected) .rd-pedal { opacity: 1; filter: none; }
+.rd-connect { grid-column: 2; display: flex; flex-direction: column; gap: 8px; min-width: 0; opacity: .9; }
 .rd-connect.is-connected { opacity: 1; }
+.rd-howto { grid-column: 1 / -1; grid-row: 1; }
+.rd-howto summary, .rd-ports summary { cursor: pointer; color: var(--fg-muted); }
+.rd-steps { margin: 8px 0 0 18px; padding: 0; color: var(--fg-muted); font-size: 13px; }
+.rd-ports { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 10px; }
+.rd-ports label { display: grid; gap: 3px; margin-top: 8px; font-size: 12px; color: var(--fg-muted); }
+.rd-box { flex: none; }
+.rd-panel { min-width: 0; min-height: 0; }
+.rd-panel > .Box-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rd-hint { margin: 0; padding: 0 16px 8px; }
+.rd-pane-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
 .rd-connect label { display: grid; gap: 2px; font-size: 12px; color: var(--fg-muted); }
 .rd-connect select { width: 100%; }
 .rd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -22,5 +35,18 @@
 .rd-pane-body h3 { margin: 0; font-size: 16px; }
 .rd-pane-body h3 small { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--fg-muted); }
 .rd-note { margin: 0; font-size: 13px; color: var(--fg-muted); }
+.rd-write-box { margin: 0 16px 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255, 166, 0, .05); }
+.rd-write-box h3 { margin: 0 0 6px; font-size: 15px; }
+.rd-write-box .rd-note { margin-bottom: 10px; }
+.rd-file-name { display: block; margin: 8px 0; color: var(--fg-muted); font-size: 12px; overflow-wrap: anywhere; }
+.rd-write-status { margin: 8px 0 0; min-height: 1.2em; color: var(--fg-muted); font-size: 12px; }
+.rd-write-status[data-tone="danger"] { color: #ff7b72; }
+.rd-write-status[data-tone="ok"] { color: #56d364; }
+.rd-log { flex: 1 1 auto; min-height: 80px; margin: 0; overflow: auto; white-space: pre-wrap; color: var(--fg-muted); font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
 /* The memory list takes the room under the connection box and scrolls inside the pane */
 #rd-list { flex: 1 1 auto; min-height: 120px; overflow: auto; overscroll-behavior: contain; }
+
+@media (max-width: 1000px) {
+  .rd-main { grid-template-columns: minmax(220px, .8fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .rd-side { grid-row: 1 / -1; }
+}

@@ -1,6 +1,6 @@
 // Read-only Pedal manager of the beta pedals (MS-200D+, MS-80IR+) in a real browser against the simulated pedal: it connects,
-// lists the memories with the patch name and the effects, makes and deletes a backup, downloads a .zptc, never writes to
-// the pedal and never raises a native dialog. Run: PW_CHANNEL=chrome node tools/pedal-reader-test.mjs
+// lists the memories with the patch name and the effects, makes and deletes a backup, downloads a .zptc, and checks the
+// MS-200D+ experimental single-memory write. Run: PW_CHANNEL=chrome node tools/pedal-reader-test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -29,9 +29,9 @@ try {
     page.on('dialog', dialog => { nativeDialogs.push(`${dialog.type()}: ${dialog.message()}`); dialog.dismiss(); });
     await page.addInitScript(mockMidi, { source: fakePedal.toString(), patches: [good, Array(848).fill(88)] });
     await page.goto(`http://localhost:${PORT}/${folder}/pedal-manager.html`);
-    await test(`${folder}: the nav has Effects and Pedal manager, and the page says it only reads`, async () => {
+    await test(`${folder}: the nav has Effects and Pedal manager, with the beta safety notice`, async () => {
       assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), ['Effects', 'Pedal manager']);
-      assert.match(await page.locator('.rd-note').first().innerText(), /only reads/);
+      assert.match(await page.locator('.rd-note').first().innerText(), /only reads|Experimental writing/);
       assert.equal(await page.locator('.fs-beta').count(), 1);
     });
     await page.click('#rd-connect');
@@ -46,6 +46,7 @@ try {
       assert.match(download.suggestedFilename(), /\.zptc$/);
     });
     await test(`${folder}: a backup is kept in the browser, downloads as JSON and is deleted after a question`, async () => {
+      if (await page.locator('#rd-backups-box').count()) await page.locator('#rd-backups-box').locator('summary').click();
       await page.click('#rd-backup');
       assert.equal(await page.locator('#rd-backups li[data-id]').count(), 1);
       const [download] = await Promise.all([page.waitForEvent('download'), page.click('#rd-backups [data-act="download"]')]);
@@ -55,11 +56,26 @@ try {
       await page.locator('#rd-backups li[data-id]').waitFor({ state: 'detached', timeout: 3000 });
       assert.equal(await page.locator('#rd-backups li[data-id]').count(), 0);
     });
-    await test(`${folder}: no command that writes to the pedal was sent`, async () => {
-      const sent = await page.evaluate(() => window.__sent);
-      assert.ok(sent.length > 3);
-      assert.equal(sent.filter(m => m[0] === 0xf0 && m[1] === 0x52 && (m[4] === 0x45 || m[4] === 0x64 && m[5] === 0x20)).length, 0, 'no write command');
-    });
+    if (folder === 'ms-200d') {
+      await test('ms-200d: a supplied .zptc can be written to one selected memory and read back identically', async () => {
+        await page.locator('#rd-list .rd-row').first().click();
+        await page.locator('#rd-file').setInputFiles({ name: 'TEST-PATCH.zptc', mimeType: 'application/octet-stream', buffer: Buffer.from(good) });
+        await page.waitForFunction(() => document.querySelector('#rd-file-name').textContent.includes('TEST-PATCH.zptc'));
+        assert.equal(await page.locator('#rd-write').isEnabled(), true);
+        await page.click('#rd-write');
+        await page.locator('dialog.account-dialog button[value="yes"]').click();
+        await page.waitForFunction(() => /written and checked/.test(document.querySelector('#rd-status').textContent), null, { timeout: 10000 });
+        const sent = await page.evaluate(() => window.__sent);
+        assert.ok(sent.some(m => m[0] === 0xf0 && m[1] === 0x52 && m[4] === 0x45), 'one write command');
+        assert.match(await page.locator('#rd-write-status').innerText(), /matches the patch byte by byte/);
+      });
+    } else {
+      await test(`${folder}: no command that writes to the pedal was sent`, async () => {
+        const sent = await page.evaluate(() => window.__sent);
+        assert.ok(sent.length > 3);
+        assert.equal(sent.filter(m => m[0] === 0xf0 && m[1] === 0x52 && (m[4] === 0x45 || m[4] === 0x64 && m[5] === 0x20)).length, 0, 'no write command');
+      });
+    }
     await test(`${folder}: the memories as last read are shown again after a reload`, async () => {
       await page.reload();
       assert.match(await page.locator('#rd-status').innerText(), /as last read/);

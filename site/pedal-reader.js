@@ -1,7 +1,7 @@
-// Read-only Pedal manager for the beta pedals (MS-200D+, MS-80IR+): connects over USB, reads every memory, lists the patches
-// with the effects it can name, and keeps backups of the raw memories in this browser. It never writes to the pedal:
-// the patch format of these pedals has not been checked on hardware, and the MS-60B+ rule is no write without a backup and
-// a read-back check. Needs PEDAL, EFFECTS_DATA, FIRMWARE_DATA, PEDALMIDI and DIALOGS (all loaded before it).
+// Pedal reader for the beta pedals (MS-200D+, MS-80IR+): connects over USB, reads every memory, lists the patches
+// with the effects it can name, and keeps backups of the raw memories in this browser. The MS-200D+ page may expose
+// one experimental write at a time; it always backs up the target, asks for confirmation and checks the read-back.
+// Needs PEDAL, EFFECTS_DATA, FIRMWARE_DATA, PEDALMIDI and DIALOGS (all loaded before it).
 (() => {
   const $ = selector => document.querySelector(selector);
   const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -39,6 +39,16 @@
 
   let info = null, connected = false, reading = 0, selected = null;
   const memories = new Map(); // number → { state: 'empty' | 'ok' | 'error', data, memory, patch, error }
+  let fileBytes = null;
+  let fileName = '';
+  let busy = false;
+  const log = [];
+  const showLog = () => { const box = $('#rd-log'); if (box) box.textContent = log.join('\n'); };
+  if (typeof PEDALMIDI.onLog === 'function') PEDALMIDI.onLog((direction, bytes) => {
+    log.push(`${new Date().toISOString().slice(11, 23)} ${direction === 'out' ? '→' : '←'} ${bytes.length} B  ${PEDALMIDI.hex(bytes)}`);
+    if (log.length > 1000) log.splice(0, log.length - 1000);
+    showLog();
+  });
 
   function status(text, tone = '') {
     const el = $('#rd-status');
@@ -55,6 +65,8 @@
   // ---- memory list -----------------------------------------------------------------------------------
   function renderList() {
     const list = $('#rd-list');
+    const count = $('#rd-memory-count');
+    if (count) count.textContent = info ? info.count : 0;
     if (!info) { list.innerHTML = '<li class="rd-hint">Connect the pedal to list its memories.</li>'; return; }
     const rows = [];
     for (let n = 1; n <= info.count; n++) {
@@ -82,6 +94,7 @@
     selected = Number(row.dataset.n);
     renderList();
     renderDetail();
+    renderWrite();
   });
 
   // ---- connection and reading ------------------------------------------------------------------------
@@ -100,13 +113,17 @@
     document.querySelector('.rd-connect').classList.toggle('is-connected', on);
     renderList();
     renderDetail();
+    renderWrite();
+    const refresh = $('#rd-refresh');
+    if (refresh) refresh.disabled = !on;
   }
   async function readAll() {
     const run = ++reading;
+    busy = true;
     memories.clear();
     renderList();
     for (let n = 1; n <= info.count; n++) {
-      if (run !== reading || !connected) return;
+      if (run !== reading || !connected) { busy = false; renderWrite(); return; }
       status(`Reading memory ${n} of ${info.count}…`);
       try {
         const r = await PEDALMIDI.readMemory(n, info);
@@ -120,6 +137,9 @@
     }
     renderList();
     renderDetail();
+    renderWrite();
+    busy = false;
+    renderWrite();
     const bad = [...memories.values()].filter(m => m.state === 'error').length;
     status(`${info.count} memories read${bad ? `; ${bad} could not be read` : ''}. Nothing was written to the pedal.`, bad ? 'danger' : 'ok');
     try {
@@ -157,6 +177,7 @@
   }
   $('#rd-disconnect').addEventListener('click', disconnect);
   $('#rd-reread').addEventListener('click', () => { if (connected && info) readAll(); });
+  $('#rd-refresh')?.addEventListener('click', () => { if (connected && info) readAll(); });
   window.addEventListener('pagehide', () => { PEDALMIDI.editorOff().catch(() => {}); });
 
   // ---- backups (raw memories, kept in this browser) --------------------------------------------------
@@ -164,8 +185,10 @@
   const saveBackups = list => { try { localStorage.setItem(BACKUP_KEY, JSON.stringify(list)); return true; } catch { return false; } };
   function renderBackups() {
     const list = loadBackups();
-    $('#rd-backups').innerHTML = list.length ? list.map(b => `<li data-id="${escapeHtml(b.id)}"><span>${escapeHtml(new Date(b.at).toLocaleString('en-GB'))} · ${b.memories.length} memories</span>
-      <button class="btn btn-sm" type="button" data-act="download">Download</button> <button class="btn btn-sm btn-danger" type="button" data-act="delete">Delete</button></li>`).join('')
+    const count = $('#rd-backup-count');
+    if (count) count.textContent = list.length;
+    $('#rd-backups').innerHTML = list.length ? list.map(b => `<li data-id="${escapeHtml(b.id)}"><span>${escapeHtml(new Date(b.at).toLocaleString('en-GB'))} · ${b.target ? `before memory ${b.target}` : `${b.memories.length} memories`}</span>
+      <span class="rd-backup-actions"><button class="btn btn-sm" type="button" data-act="download">Download</button>${b.target ? ` <button class="btn btn-sm" type="button" data-act="restore" ${connected && !busy ? '' : 'disabled'}>Restore memory ${b.target}</button>` : ''} <button class="btn btn-sm btn-danger" type="button" data-act="delete">Delete</button></span></li>`).join('')
       : '<li class="rd-hint">No backup yet.</li>';
   }
   $('#rd-backup').addEventListener('click', () => {
@@ -185,10 +208,124 @@
     if (!backup) return;
     if (button.dataset.act === 'download') {
       download(JSON.stringify({ format: `${PEDAL.id}-usb-backup`, version: 1, at: backup.at, memories: backup.memories }, null, 2), `${PEDAL.id}-backup-${backup.at.slice(0, 10)}.json`, 'application/json');
+    } else if (button.dataset.act === 'restore') {
+      const row = backup.memories.find(item => item.n === backup.target);
+      if (!row || !connected || !info || busy) return;
+      await writeMemoryOnce(backup.target, fromBase64(row.data), `Restore memory ${backup.target}`, `Restore the backup of memory ${backup.target}?`);
     } else if (await DIALOGS.confirm({ title: 'Delete this backup?', text: 'It is only kept in this browser: it cannot be brought back.', ok: 'Delete', danger: true })) {
       saveBackups(loadBackups().filter(b => b.id !== id));
       renderBackups();
     }
+  });
+
+  // ---- experimental single-memory write ------------------------------------------------------------
+  function writeStatus(text, tone = '') {
+    const el = $('#rd-write-status');
+    if (!el) return;
+    el.textContent = text;
+    el.dataset.tone = tone;
+  }
+  function renderWrite() {
+    const button = $('#rd-write');
+    if (!button) return;
+    const memory = selected && memories.get(selected);
+    button.disabled = busy || !connected || !info || !fileBytes || fileBytes.length > info.size || !memory || memory.state !== 'ok' || !memory.crcOk;
+  }
+  function padded(bytes) {
+    if (!info || bytes.length > info.size) throw new Error(`The patch has ${bytes.length} bytes; a memory holds ${info.size}`);
+    const out = new Uint8Array(info.size);
+    out.set(bytes);
+    return out;
+  }
+  const sameBytes = (a, b) => a.length === b.length && a.every((value, index) => value === b[index]);
+  async function readFresh(number) {
+    const r = await PEDALMIDI.readMemory(number, info);
+    if (!r) throw new Error(`Memory ${number} is empty`);
+    let patch;
+    try { patch = parsePatch(r.data); } catch (error) { throw new Error(`Memory ${number} is not a readable patch: ${error.message}`); }
+    memories.set(number, { state: 'ok', data: r.data, memory: r.memory, crcOk: r.crcOk, patch });
+    renderList();
+    renderDetail();
+    renderWrite();
+    if (!r.crcOk) throw new Error(`Memory ${number} has a checksum mismatch`);
+    return r;
+  }
+  async function writeMemoryOnce(number, bytes, action, confirmationText) {
+    if (busy || !connected || !info) return false;
+    const current = memories.get(number);
+    if (!current || current.state !== 'ok' || !current.memory || !current.crcOk) {
+      const message = `Memory ${number} is not readable in the latest read, so nothing was written.`;
+      status(message, 'danger');
+      writeStatus(message, 'danger');
+      return false;
+    }
+    const target = padded(bytes);
+    const oldName = current.patch.name || '(no name)';
+    const backup = { id: `${Date.now()}-${number}`, at: new Date().toISOString(), target: number, memories: [{ n: number, data: toBase64(current.memory) }] };
+    const backups = loadBackups();
+    if (!saveBackups([backup, ...backups].slice(0, MAX_BACKUPS))) {
+      writeStatus('The browser could not keep the backup, so nothing was written.', 'danger');
+      return false;
+    }
+    renderBackups();
+    download(current.data, `backup ${String(number).padStart(3, '0')} ${current.patch.name || 'patch'}.zptc`);
+    const yes = await DIALOGS.confirm({
+      title: 'Experimental write to the pedal?',
+      text: `<p>${escapeHtml(confirmationText)}</p><p>This replaces <b>${escapeHtml(oldName)}</b> in memory <b>${number}</b>. A backup was kept in Backups and downloaded as a <code>.zptc</code> file.</p><p class="rd-warn">Write only to a memory you can sacrifice.</p>`,
+      ok: action,
+      danger: true
+    });
+    if (!yes) { status('Nothing written'); writeStatus('Nothing written.'); return false; }
+    busy = true;
+    renderWrite();
+    try {
+      status(`Writing memory ${number}…`);
+      await PEDALMIDI.writeMemory(number, info, bytes);
+      const back = await readFresh(number);
+      const ok = back.crcOk && sameBytes(back.memory, target);
+      if (!ok) {
+        const message = `Memory ${number} was read back but differs from what was sent. Restore its backup before trying anything else.`;
+        status('Check the pedal', 'danger');
+        writeStatus(message, 'danger');
+        return false;
+      }
+      status(`Memory ${number} written and checked`, 'ok');
+      writeStatus(`Memory ${number} now matches the patch byte by byte.`, 'ok');
+      return true;
+    } catch (error) {
+      status(`Writing failed: ${error.message}`, 'danger');
+      writeStatus(`Writing failed: ${error.message}`, 'danger');
+      return false;
+    } finally {
+      busy = false;
+      renderBackups();
+      renderWrite();
+    }
+  }
+  $('#rd-file')?.addEventListener('change', async event => {
+    const file = event.target.files?.[0];
+    fileBytes = null;
+    fileName = '';
+    writeStatus('');
+    if (!file) { $('#rd-file-name').textContent = 'No file chosen'; renderWrite(); return; }
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const patch = parsePatch(bytes);
+      if (!bytes.length || !patch.name) throw new Error('The file has no patch name');
+      fileBytes = bytes;
+      fileName = file.name;
+      $('#rd-file-name').textContent = `${file.name} · ${patch.name}`;
+      writeStatus('Select a readable memory, then review the confirmation before writing.');
+    } catch (error) {
+      $('#rd-file-name').textContent = file.name;
+      writeStatus(`This is not a readable .zptc patch: ${error.message}`, 'danger');
+    }
+    renderWrite();
+  });
+  $('#rd-write')?.addEventListener('click', () => {
+    if (!selected || !fileBytes) return;
+    const patch = parsePatch(fileBytes);
+    writeMemoryOnce(selected, fileBytes, `Write memory ${selected}`, `Write “${patch.name}” from ${fileName} to memory ${selected}?`);
   });
 
   // ---- start -----------------------------------------------------------------------------------------

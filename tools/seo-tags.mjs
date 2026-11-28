@@ -64,7 +64,7 @@ const PAGES = [
   ['ms-200d/resources.html', '/ms-200d/resources.html', 'ZOOM MS-200D+ manual, Effects List and Patch Memory List (PDF)',
     'Official ZOOM MS-200D+ documents: the manual in English and Italian, the Effects List, the Patch Memory List and the version 1.20 supplement.', IMG70, 0.3],
   ['ms-200d/help.html', '/ms-200d/help.html', 'Help us test the ZOOM MS-200D+: short checks for owners of the pedal',
-    'Own a ZOOM MS-200D+ drive pedal? A few short checks at home would help the studio (beta): the effects of the factory patches over USB, patches with known effects, the Processor percentage and the order of two effects.', IMG70, 0.3],
+    'Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled.', IMG70, 0.3],
   ['ms-80ir/index.html', '/ms-80ir/', 'ZOOM MS-80IR+ effects list: 41 amp, IR and ambience effects and their parameters',
     'Explore the effects of the ZOOM MS-80IR+ amp and cabinet pedal: 23 amp models, studio ambiences, the IR effect, tools and delays, with the original Effects List text and every parameter and range. Beta.', IMG70, 0.8],
   ['ms-80ir/pedal-manager.html', '/ms-80ir/pedal-manager.html', 'ZOOM MS-80IR+ USB pedal manager: read patches and back them up',

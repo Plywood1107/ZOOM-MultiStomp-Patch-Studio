@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and keep a backup in your browser. Read-only beta: nothing is written to the pedal." />
+    <meta name="description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read and back up its memories, and experimentally write one patch with a backup and byte-for-byte read-back." />
     <link rel="canonical" href="https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZOOM MultiStomp Studio" />
     <meta property="og:title" content="ZOOM MS-200D+ USB pedal manager: read patches and back them up | MultiStomp Studio" />
-    <meta property="og:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and keep a backup in your browser. Read-only beta: nothing is written to the pedal." />
+    <meta property="og:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read and back up its memories, and experimentally write one patch with a backup and byte-for-byte read-back." />
     <meta property="og:url" content="https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html" />
     <meta property="og:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
     <meta property="og:image:alt" content="ZOOM MultiStomp STUDIO: build patches, save presets, load to the pedal. A favorites list and the Patch Editor for the MS-60B+, MS-50G+ and MS-70CDR+, and effects lists for the MS-200D+, MS-80IR+ and MS-90LP+." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ZOOM MS-200D+ USB pedal manager: read patches and back them up | MultiStomp Studio" />
-    <meta name="twitter:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and keep a backup in your browser. Read-only beta: nothing is written to the pedal." />
+    <meta name="twitter:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read and back up its memories, and experimentally write one patch with a backup and byte-for-byte read-back." />
     <meta name="twitter:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta name="theme-color" content="#0d1117" />
     <title>ZOOM MS-200D+ USB pedal manager: read patches and back them up | MultiStomp Studio</title>
@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=zoom84-20261118" />
     <link rel="stylesheet" href="../theme.css?v=zoom48-20261027" />
-    <link rel="stylesheet" href="../pedal-reader.css?v=reader1-20261117" />
+    <link rel="stylesheet" href="../pedal-reader.css?v=reader2-20261128" />
     <link rel="stylesheet" href="../fullscreen.css?v=fs43-20261118" />
       <script defer src="https://analytics.tongatron.org/script.js" data-website-id="b2709fd6-df71-4f36-9439-89654b04f57e"></script>
   </head>
@@ -57,34 +57,66 @@
     <div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet. Own one? Tell us.</p><a class="btn btn-sm" href="help.html" title="Help us test the MS-200D+: a few short tests you can do at home">Help us test</a><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-200D+: what works, what does not, or how you could help test it.">Write to us</button></div>
 
     <main class="fs-main rd-main">
-      <section class="Box fs-pane" aria-labelledby="rd-pedal-title">
-        <div class="Box-header"><h2 class="Box-title" id="rd-pedal-title">On the pedal</h2></div>
-        <div class="fs-pane-body rd-pane-body" tabindex="0" aria-label="Pedal memories">
+      <div class="rd-side">
+        <section class="Box rd-connect-box" aria-label="Connection">
+          <img class="rd-pedal" src="../landing/pedal-ms200d.svg" alt="" width="488" height="564" />
           <div class="rd-connect">
-            <p class="rd-note">Connect the MS-200D+ with a USB cable, then press Connect (Chrome or Edge on a computer; the browser asks once for MIDI access). This beta only reads: nothing is ever written to the pedal.</p>
-            <label>MIDI in <select id="rd-in"></select></label>
-            <label>MIDI out <select id="rd-out"></select></label>
+            <p class="rd-note">This beta reads by default. Experimental writing is limited to one selected memory, after a backup and confirmation, with a byte-by-byte read-back check.</p>
+            <details class="rd-howto" id="rd-howto">
+              <summary>How to connect</summary>
+              <ol class="rd-steps">
+                <li>Connect the MS-200D+ to this computer with a USB data cable.</li>
+                <li>Switch the pedal on.</li>
+                <li>Press <b>Connect the pedal</b> and allow MIDI access when the browser asks.</li>
+              </ol>
+            </details>
             <div class="rd-actions">
-              <button class="btn btn-primary" type="button" id="rd-connect">Connect</button>
+              <button class="btn btn-primary" type="button" id="rd-connect">Connect the pedal</button>
               <button class="btn" type="button" id="rd-disconnect" hidden>Disconnect</button>
               <button class="btn" type="button" id="rd-reread" disabled>Read again</button>
-              <button class="btn" type="button" id="rd-backup" disabled>Back up all memories</button>
             </div>
             <p class="rd-facts" id="rd-facts"></p>
             <p id="rd-status" role="status">Not connected</p>
           </div>
-          <ol class="rd-list" id="rd-list"></ol>
-        </div>
+          <details class="rd-ports">
+            <summary>MIDI ports</summary>
+            <p class="field-hint">Close Handy Guitar Lab and other MIDI apps. The browser asks for permission to use MIDI devices.</p>
+            <label>MIDI in <select id="rd-in"></select></label>
+            <label>MIDI out <select id="rd-out"></select></label>
+          </details>
+        </section>
+        <details class="Box rd-box" id="rd-backups-box">
+          <summary class="Box-header"><h2 class="Box-title" id="rd-backups-title">Backups <span class="Counter" id="rd-backup-count">0</span></h2></summary>
+          <div class="fs-pane-body rd-pane-body" tabindex="0" aria-label="Backups">
+            <p class="rd-note">Raw copies of the memories, kept in this browser only (the last 5). Download one to keep it elsewhere.</p>
+            <button class="btn btn-sm btn-primary" type="button" id="rd-backup" disabled>Back up all memories</button>
+            <ul class="rd-backups" id="rd-backups"></ul>
+          </div>
+        </details>
+        <details class="Box rd-box" id="rd-log-box">
+          <summary class="Box-header"><h2 class="Box-title">MIDI log</h2></summary>
+          <div class="fs-pane-body rd-pane-body" tabindex="0" aria-label="MIDI log">
+            <p class="rd-note">If something fails, copy the log and send it with the backup.</p>
+            <pre class="rd-log" id="rd-log" aria-live="off"></pre>
+          </div>
+        </details>
+      </div>
+      <section class="Box fs-pane rd-panel" aria-labelledby="rd-pedal-title">
+        <div class="Box-header"><h2 class="Box-title" id="rd-pedal-title">On the pedal <span class="Counter" id="rd-memory-count">0</span></h2><button class="btn btn-sm" type="button" id="rd-refresh" disabled>Read again</button></div>
+        <p class="field-hint rd-hint" id="rd-pedal-hint">Connect the pedal to list its memories.</p>
+        <div class="fs-pane-body rd-pane-body"><ol class="rd-list" id="rd-list" tabindex="0" aria-label="Pedal memories"></ol></div>
       </section>
-      <section class="Box fs-pane" aria-labelledby="rd-effects-title">
+      <section class="Box fs-pane rd-panel" aria-labelledby="rd-effects-title">
         <div class="Box-header"><h2 class="Box-title" id="rd-effects-title">Patch</h2></div>
         <div class="fs-pane-body rd-pane-body" tabindex="0" aria-label="Patch effects" id="rd-detail"></div>
-      </section>
-      <section class="Box fs-pane" aria-labelledby="rd-backups-title">
-        <div class="Box-header"><h2 class="Box-title" id="rd-backups-title">Backups</h2></div>
-        <div class="fs-pane-body rd-pane-body" tabindex="0" aria-label="Backups">
-          <p class="rd-note">Copies of the raw memories, kept in this browser only (the last 5). Download one to keep it elsewhere.</p>
-          <ul class="rd-backups" id="rd-backups"></ul>
+        <div class="rd-write-box" aria-labelledby="rd-write-title">
+          <h3 id="rd-write-title">Experimental write</h3>
+          <p class="rd-note">Choose a local <code>.zptc</code> file, select one readable memory, and write once. The page backs up the target first and reads it back byte by byte. There is no bulk write.</p>
+          <label class="btn btn-sm" for="rd-file">Choose a .zptc file</label>
+          <input type="file" id="rd-file" accept=".zptc,application/octet-stream" hidden />
+          <span class="rd-file-name" id="rd-file-name">No file chosen</span>
+          <button class="btn btn-sm btn-danger" type="button" id="rd-write" disabled>Write to selected memory</button>
+          <p class="rd-write-status" id="rd-write-status" role="status"></p>
         </div>
       </section>
     </main>
@@ -93,7 +125,7 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-11-23T15:59Z">Last update 23 November 2026 16:59 CET</time>
+      <time class="gh-updated" datetime="2026-11-28T18:26Z">Last update 28 November 2026 19:26 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal2-20261117"></script>
@@ -102,7 +134,7 @@
     <script src="firmware-data.js?v=fw1-20261117"></script>
     <script src="../pedal-midi.js?v=zoom24-20261026"></script>
     <script src="../dialogs.js?v=dialogs2-20261104"></script>
-    <script src="../pedal-reader.js?v=reader1-20261117"></script>
+    <script src="../pedal-reader.js?v=reader2-20261128"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
     <script src="../account.js?v=zoom63-20261120"></script>
     <script src="../report.js?v=report8-20261123"></script>
