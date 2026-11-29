@@ -28,7 +28,7 @@ const sitePushedAt = () => typeof window !== 'undefined' && window.SITE_UPDATES?
 const sitePushedLabel = value => value ? new Date(value).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }) : '';
 
 const ACCOUNT = (() => {
-  const PEDALS = ['ms60b', 'ms50g', 'ms70cdr'];
+  const PEDALS = ['ms60b', 'ms50g', 'ms70cdr', 'ms200d'];
   const KINDS = ['advice', 'view', 'builder', 'rulepacks', 'usb-backups']; // stored as `${pedal}-${kind}`
 
   // storage: a localStorage-like object; request: fetch. Separate from the page so tools/sync-test.mjs can run it.

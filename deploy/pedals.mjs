@@ -4,6 +4,7 @@
 export const PEDALS = [
   { id: 'ms60b', name: 'MS-60B+' },
   { id: 'ms50g', name: 'MS-50G+' },
-  { id: 'ms70cdr', name: 'MS-70CDR+' }
+  { id: 'ms70cdr', name: 'MS-70CDR+' },
+  { id: 'ms200d', name: 'MS-200D+' }
 ];
 export const PEDAL_IDS = PEDALS.map(pedal => pedal.id);

@@ -62,6 +62,10 @@
   renderMyPatches();
   window.addEventListener('storage', event => { if (event.key === LIBRARY_KEY) renderMyPatches(); });
   window.addEventListener('focus', renderMyPatches);
+  window.addEventListener('account-synced', event => {
+    if (event.detail?.pedal === PEDAL.id && event.detail.changed?.includes(LIBRARY_KEY)) renderMyPatches();
+  });
+  window.addEventListener('account-change', renderMyPatches);
   if (typeof PEDALMIDI.onLog === 'function') PEDALMIDI.onLog((direction, bytes) => {
     log.push(`${new Date().toISOString().slice(11, 23)} ${direction === 'out' ? '→' : '←'} ${bytes.length} B  ${PEDALMIDI.hex(bytes)}`);
     if (log.length > 1000) log.splice(0, log.length - 1000);
