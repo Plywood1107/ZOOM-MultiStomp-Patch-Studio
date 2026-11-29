@@ -42,6 +42,13 @@
 .rd-write-status { margin: 8px 0 0; min-height: 1.2em; color: var(--fg-muted); font-size: 12px; }
 .rd-write-status[data-tone="danger"] { color: #ff7b72; }
 .rd-write-status[data-tone="ok"] { color: #56d364; }
+.rd-library { margin: 0 16px 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: rgba(56, 139, 253, .04); }
+.rd-library-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rd-library-head h3 { margin: 0; font-size: 15px; }
+.rd-library-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.rd-library-list li { padding: 7px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.rd-library-list li:first-child { border-top: 0; }
+.rd-library-list small { display: block; margin-top: 2px; color: var(--fg-muted); overflow-wrap: anywhere; }
 .rd-log { flex: 1 1 auto; min-height: 80px; margin: 0; overflow: auto; white-space: pre-wrap; color: var(--fg-muted); font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
 /* The memory list takes the room under the connection box and scrolls inside the pane */
 #rd-list { flex: 1 1 auto; min-height: 120px; overflow: auto; overscroll-behavior: contain; }

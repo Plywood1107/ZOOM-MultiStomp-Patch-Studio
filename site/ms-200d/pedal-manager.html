@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=zoom84-20261118" />
     <link rel="stylesheet" href="../theme.css?v=zoom48-20261027" />
-    <link rel="stylesheet" href="../pedal-reader.css?v=reader2-20261128" />
+    <link rel="stylesheet" href="../pedal-reader.css?v=reader3-20261129" />
     <link rel="stylesheet" href="../fullscreen.css?v=fs43-20261118" />
       <script defer src="https://analytics.tongatron.org/script.js" data-website-id="b2709fd6-df71-4f36-9439-89654b04f57e"></script>
   </head>
@@ -50,6 +50,7 @@
             </ul>
           </div>
           <a href="./">Effects</a>
+          <a href="builder.html">Patch builder <span class="Label">Experimental</span></a>
           <a href="pedal-manager.html" aria-current="page">Pedal manager</a>
           <span class="Label Label--attention fs-fw">Testing on firmware 1.00</span>
           </nav>
@@ -120,6 +121,11 @@
           <button class="btn btn-sm btn-danger" type="button" id="rd-write" disabled>Write to selected memory</button>
           <p class="rd-write-status" id="rd-write-status" role="status"></p>
         </div>
+        <section class="rd-library" aria-labelledby="rd-library-title">
+          <div class="rd-library-head"><h3 id="rd-library-title">My patches <span class="Counter" id="rd-library-count">0</span></h3><a class="btn btn-sm" href="builder.html">Open builder</a></div>
+          <p class="rd-note">Patches saved in this browser by the Patch builder.</p>
+          <ul class="rd-library-list" id="rd-library-list" aria-label="My patches"></ul>
+        </section>
       </section>
     </main>
 
@@ -127,7 +133,7 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-11-29T18:32Z">Last update 29 November 2026 19:32 CET</time>
+      <time class="gh-updated" datetime="2026-11-29T18:41Z">Last update 29 November 2026 19:41 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal3-20261129"></script>
@@ -136,7 +142,7 @@
     <script src="firmware-data.js?v=zoomexplorer1-20261129"></script>
     <script src="../pedal-midi.js?v=zoom24-20261026"></script>
     <script src="../dialogs.js?v=dialogs2-20261104"></script>
-    <script src="../pedal-reader.js?v=reader3-20261129"></script>
+    <script src="../pedal-reader.js?v=reader4-20261129"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
     <script src="../account.js?v=zoom63-20261120"></script>
     <script src="../report.js?v=report8-20261123"></script>

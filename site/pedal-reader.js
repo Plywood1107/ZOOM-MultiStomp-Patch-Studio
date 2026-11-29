@@ -9,6 +9,7 @@
   const LAST_READ_KEY = `${PEDAL.id}-usb-last-read`;
   const MAX_BACKUPS = 5;
   const NO_MIDI = 'This browser has no Web MIDI. Use Chrome or Edge on a computer.';
+  const LIBRARY_KEY = `${PEDAL.id}-library`;
 
   // Effect ID → name, for the effects whose firmware ID is known
   const nameById = new Map();
@@ -45,6 +46,22 @@
   let busy = false;
   const log = [];
   const showLog = () => { const box = $('#rd-log'); if (box) box.textContent = log.join('\n'); };
+
+  function renderMyPatches() {
+    const list = $('#rd-library-list');
+    const count = $('#rd-library-count');
+    if (!list || !count) return;
+    let entries = [];
+    try { const value = JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]'); entries = Array.isArray(value) ? value : []; } catch {}
+    count.textContent = String(entries.length);
+    list.innerHTML = entries.length ? entries.map(entry => {
+      const effects = Array.isArray(entry.effects) ? entry.effects.map(effect => EFFECTS_DATA[effect.index]?.[0] || 'Unknown effect').join(' → ') : '';
+      return `<li><b>${escapeHtml(entry.name || '(untitled patch)')}</b><small>${escapeHtml(effects || 'Empty patch')}</small></li>`;
+    }).join('') : '<li class="rd-dim">No saved patches yet. Open the Patch builder to create one.</li>';
+  }
+  renderMyPatches();
+  window.addEventListener('storage', event => { if (event.key === LIBRARY_KEY) renderMyPatches(); });
+  window.addEventListener('focus', renderMyPatches);
   if (typeof PEDALMIDI.onLog === 'function') PEDALMIDI.onLog((direction, bytes) => {
     log.push(`${new Date().toISOString().slice(11, 23)} ${direction === 'out' ? '→' : '←'} ${bytes.length} B  ${PEDALMIDI.hex(bytes)}`);
     if (log.length > 1000) log.splice(0, log.length - 1000);
