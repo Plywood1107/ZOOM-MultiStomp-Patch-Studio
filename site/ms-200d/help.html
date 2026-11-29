@@ -64,7 +64,7 @@
         <div class="Box-header"><h1 class="Box-title" id="doc-title">Help us test</h1></div>
         <div class="fs-pane-body" tabindex="0" aria-label="Help us test">
           <article class="markdown-body" id="doc">
-            <p>The MS-200D+ pages combine the official ZOOM Effects List, Patch Memory List and manual with effect IDs and parameter identity imported from the open-source <a href="https://github.com/thammer/zoom-explorer" target="_blank" rel="noreferrer">zoom-explorer</a> project. A real firmware 1.00 USB read has now confirmed the PTCF target mask and the two-effect limit. The <a href="builder.html">Patch builder</a> remains experimental because DSP load and write behaviour still need confirmation.</p>
+            <p>The MS-200D+ pages combine the official ZOOM Effects List, Patch Memory List and manual with effect IDs and parameter identity imported from the open-source <a href="https://github.com/thammer/zoom-explorer" target="_blank" rel="noreferrer">zoom-explorer</a> project. A real firmware 1.00 USB read has now confirmed the PTCF target mask and the two-effect limit. The <a href="builder.html">Patch builder</a> enforces that documented limit; ZOOM does not document a percentage DSP meter for this pedal, and write behaviour still needs confirmation.</p>
             <p>The <a href="pedal-manager.html">Pedal manager</a> can read the memories over USB and keep raw backups in your browser. It now has an explicitly experimental write mode: it accepts one local <code>.zptc</code> file, writes one selected memory only, after a backup and a confirmation, then reads the memory back and compares it byte by byte. It never offers bulk writing.</p>
             <p>Nobody is expected to do everything, and any single check helps. If you have the pedal, write to us with the time you could give: we organise the checks together, according to the time you have.</p>
             <p><button class="btn btn-primary" type="button" id="contact-us" data-report="contact" data-intro="Tell us how much time you could give to the MS-200D+ tests: we organise them together, according to the time you have.">Contact us</button></p>
@@ -138,7 +138,7 @@
             <p>This gives us effect IDs and order information without Handy Guitar Lab. If the pedal shows a processing percentage, note it too, but it is optional.</p>
 
             <h2 id="results">What happens with the results</h2>
-            <p>The IDs, byte differences and hardware reports go into the effects data and codec of the site. The firmware 1.00 read confirms the target mask and the two-effect limit; the builder remains experimental until DSP limits, parameter encoding and patch loading are confirmed. Writing from the Pedal manager will remain experimental until a real-pedal test confirms backup, write, read-back and restore behavior.</p>
+            <p>The IDs, byte differences and hardware reports go into the effects data and codec of the site. The firmware 1.00 read confirms the target mask and the two-effect limit; the remaining tests concern parameter encoding, patch loading and writing. Writing from the Pedal manager will remain experimental until a real-pedal test confirms backup, write, read-back and restore behavior.</p>
           </article>
         </div>
       </section>
@@ -148,7 +148,7 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-11-29T18:13Z">Last update 29 November 2026 19:13 CET</time>
+      <time class="gh-updated" datetime="2026-11-29T18:32Z">Last update 29 November 2026 19:32 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal3-20261129"></script>

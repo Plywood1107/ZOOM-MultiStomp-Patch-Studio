@@ -31,7 +31,7 @@ const catalog = EFFECTS_DATA.map(([name, category, , description, , params], ind
 const color = fx => CATEGORIES[fx.category].color;
 const categoryLabel = fx => `<span class="Label Label--cat" style="--c:${color(fx)}">${CATEGORIES[fx.category].label}</span>`;
 const dspUnknown = Boolean(PEDAL.dspPending);
-const pct = n => dspUnknown ? 'unknown' : `${n.toFixed(1)}%`;
+const pct = n => dspUnknown ? 'n/a' : `${n.toFixed(1)}%`;
 const dspLevel = dsp => dsp < 10 ? 'low' : dsp < 20 ? 'mid' : dsp < 40 ? 'high' : 'max';
 const totalDsp = () => state.effects.reduce((s, slot) => s + catalog[slot.index].dsp, 0);
 
@@ -571,7 +571,7 @@ function renderChain() {
         <img class="fx-thumb" src="${fx.image}" alt="" width="40" height="50" />
         <button class="chain-title" data-action="toggle-open" aria-expanded="${slot.open}">
           <span class="chain-name">${escapeHtml(fx.name)}</span>
-          <span class="chain-meta">${categoryLabel(fx)}<span class="dsp-inline" data-level="${dspLevel(fx.dsp)}">DSP ${pct(fx.dsp)}</span></span>
+          <span class="chain-meta">${categoryLabel(fx)}<span class="dsp-inline" data-level="${dspLevel(fx.dsp)}">${dspUnknown ? '2-effect capacity' : `DSP ${pct(fx.dsp)}`}</span></span>
         </button>
         <div class="chain-actions">
           <label class="switch" title="Effect ${slot.on ? 'on' : 'off'}"><input type="checkbox" data-action="toggle-on" ${slot.on ? 'checked' : ''} /><span></span><b>${slot.on ? 'ON' : 'OFF'}</b></label>
@@ -611,7 +611,7 @@ function renderSummary() {
     patchTitle.title = title;
   }
   const totalEl = $('#dsp-total');
-  totalEl.textContent = pct(total);
+  totalEl.textContent = dspUnknown ? `${state.effects.length} / ${ZPTC.MAX_EFFECTS}` : pct(total);
   totalEl.dataset.level = dspUnknown ? 'near' : total > 100 ? 'over' : total > 95 ? 'near' : 'ok';
   const rOutField = $('#r-out-field');
   const rOutValue = $('#r-out-position');
@@ -623,6 +623,8 @@ function renderSummary() {
     ).join('');
     if (raw !== null) rOutValue.value = String(raw);
   }
+  $('#dsp-stack').hidden = dspUnknown;
+  $('#dsp-legend').hidden = dspUnknown;
   $('#dsp-stack').innerHTML = state.effects.map(slot => {
     const fx = catalog[slot.index];
     return `<span style="--c:${color(fx)};width:${fx.dsp / scale * 100}%" title="${escapeHtml(fx.name)} ${pct(fx.dsp)}"></span>`;
@@ -633,7 +635,7 @@ function renderSummary() {
   }).join('') + (state.effects.length ? `<li class="free"><span class="dot"></span><span class="name">Free</span><span class="val">${pct(Math.max(0, 100 - total))}</span></li>` : '');
 
   const notices = [];
-  if (dspUnknown) notices.push(['attention', 'DSP load is not verified for this pedal; the builder cannot guarantee that a two-effect patch fits.', 'The effect IDs and parameter maps come from zoom-explorer, but processor percentages still need to be read from a real MS-200D+.']);
+  if (dspUnknown) notices.push(['muted', `The MS-200D+ supports up to ${ZPTC.MAX_EFFECTS} effects per patch. No official percentage DSP meter is documented for this pedal.`, 'The builder enforces the documented two-effect limit; it does not estimate an internal processor percentage.']);
   const nameOk = state.name.trim() && ZPTC.NAME_CHARS.test(state.name);
   if (!state.effects.length) notices.push(['muted', 'Add at least one effect.']);
   if (!state.name.trim()) notices.push(['muted', 'Give the patch a name.']);
@@ -1409,6 +1411,7 @@ let pendingAdd = null;
 // Asks before an addition that takes the estimated load over 100% (the pedal would show PROCESS OVERFLOW)
 // freed: the load of an effect that the new one replaces
 async function fitsDsp(fx, freed = 0) {
+  if (dspUnknown) return true;
   const after = totalDsp() - freed + fx.dsp;
   return after <= 100 || DIALOGS.confirm({ title: 'Over the DSP limit', text: `With ${fx.name} the estimated load goes to ${pct(after)}. Above 100% the pedal shows PROCESS OVERFLOW and bypasses the effects. Continue anyway?`, ok: 'Continue anyway' });
 }

@@ -65,7 +65,7 @@
         <div class="fs-pane-body" tabindex="0" aria-label="Guide">
           <article class="markdown-body" id="doc">
             <p>How to use ZOOM MultiStomp Studio with the ZOOM MS-200D+, the drive pedal of the MultiStomp series. There is nothing to install and you do not need an account. The site is made for a computer or a tablet held sideways: it needs a window of at least 800 × 640 px, and below that it shows a notice instead (try the full-screen mode of the browser, <kbd class="gh-kbd">F11</kbd>).</p>
-            <p><b>Beta.</b> A firmware 1.00 USB read has confirmed the PTCF target mask and the two-effect limit. The <a href="builder.html">Patch builder</a> remains experimental: it uses effect IDs and parameter maps from the open-source zoom-explorer project, but its DSP load and writing behaviour still need hardware verification. The <a href="pedal-manager.html">Pedal manager</a> reads the pedal and keeps backups; its experimental write mode can write one selected memory from a local <code>.zptc</code> file only after confirmation, with a byte-by-byte read-back check. Own an MS-200D+? Press <b>Write to us</b> in the bar at the top of the page.</p>
+            <p><b>Testing on firmware 1.00.</b> The USB read has confirmed the PTCF target mask and the two-effect limit. The <a href="builder.html">Patch builder</a> enforces the documented two-effect capacity; this pedal does not document a percentage DSP meter. Writing behaviour still needs hardware verification. The <a href="pedal-manager.html">Pedal manager</a> reads the pedal and keeps backups; its experimental write mode can write one selected memory from a local <code>.zptc</code> file only after confirmation, with a byte-by-byte read-back check. Own an MS-200D+? Press <b>Write to us</b> in the bar at the top of the page.</p>
 
             <h2 id="effects">Find an effect</h2>
             <p>The <a href="./">Effects</a> page lists all 217 effects of the MS-200D+ with the original text of the ZOOM Effects List: boosters, overdrives, distortions, fuzzes, preamps and tools.</p>
@@ -88,7 +88,7 @@
 
             <h2 id="troubleshooting">Troubleshooting</h2>
             <ul>
-              <li><b>An effect shows "DSP not known yet".</b> The DSP load of the MS-200D+ effects is not known yet: every effect shows it.</li>
+              <li><b>There is no DSP percentage.</b> ZOOM documents the two-effect limit, not a per-effect processor percentage; the builder therefore shows effect capacity instead.</li>
               <li><b>The page says the window is too small.</b> The site needs a window of at least 800 × 640 px: make it bigger or switch the browser to full screen (<kbd class="gh-kbd">F11</kbd>).</li>
               <li><b>Something is wrong, or you miss something.</b> Press <b>Write to us</b> at the top, or <b>Contact us for bugs or anything</b> in the bar at the bottom of any page: the message goes straight to the person who makes the site. Add your email if you would like an answer.</li>
             </ul>
@@ -112,7 +112,7 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-11-29T18:13Z">Last update 29 November 2026 19:13 CET</time>
+      <time class="gh-updated" datetime="2026-11-29T18:32Z">Last update 29 November 2026 19:32 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal3-20261129"></script>
