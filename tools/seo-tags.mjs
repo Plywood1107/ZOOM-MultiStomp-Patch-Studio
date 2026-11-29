@@ -58,7 +58,7 @@ const PAGES = [
   ['ms-200d/index.html', '/ms-200d/', 'ZOOM MS-200D+ effects list: 217 drive effects and their parameters',
     'Explore all 217 effects of the ZOOM MS-200D+ drive pedal (boosters, overdrives, distortions, fuzzes, preamps) with the original Effects List text and every parameter and range. Beta.', IMG70, 0.8],
   ['ms-200d/builder.html', '/ms-200d/builder.html', 'ZOOM MS-200D+ experimental patch builder',
-    'Build experimental two-effect ZOOM MS-200D+ patches in your browser with effect IDs and parameter maps imported from zoom-explorer. DSP limits and target encoding still need hardware verification.', IMG70, 0.5],
+    'Build experimental two-effect ZOOM MS-200D+ patches in your browser with effect IDs and parameter maps imported from zoom-explorer. The target mask and two-effect limit are confirmed on firmware 1.00; DSP limits and writing still need hardware verification.', IMG70, 0.5],
   ['ms-200d/pedal-manager.html', '/ms-200d/pedal-manager.html', 'ZOOM MS-200D+ USB pedal manager: read patches and back them up',
     'Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package. Experimental writing is clearly marked and protected by backups and read-back checks.', IMG70, 0.5],
   ['ms-200d/guide.html', '/ms-200d/guide.html', 'ZOOM MS-200D+ guide: find a drive effect',

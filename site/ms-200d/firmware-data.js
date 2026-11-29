@@ -1,6 +1,8 @@
 // MS-200D+ effect IDs and parameter identity imported from thammer/zoom-explorer (MIT),
-// zoom-effect-ids-full-names-ms200dp.ts. DSP loads remain unknown until verified on real hardware.
-// IDs are matched to the official Effects List order by category and name.
+// zoom-effect-ids-full-names-ms200dp.ts. The target mask and RED CRUNCH DRIVE + BOOST ID
+// were confirmed from a real MS-200D+ USB export on firmware 1.00. DSP loads remain
+// unknown until verified on real hardware. IDs are matched to the official Effects List
+// order by category and name.
 const DSP_SCALE = 0.925;
 
 const FIRMWARE_DATA = [
@@ -95,7 +97,7 @@ const FIRMWARE_DATA = [
   [null, "PLUS DIST", "0x03000050", null, null],
   [null, "DEEP DIST", "0x03000060", null, null],
   [null, "METEOR DIST", "0x03000070", null, null],
-  [null, "RED CRUNCH DRIVE + BOOST", null, null, null],
+  [null, "RED CRUNCH DRIVE + BOOST", "0x03000080", null, "1.00"],
   [null, "DIST ONE", "0x03000090", null, null],
   [null, "EDGE DIST", "0x030000a0", null, null],
   [null, "HOT DIST", "0x030000b0", null, null],
