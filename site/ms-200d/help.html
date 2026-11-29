@@ -77,13 +77,14 @@
                 <tbody>
                   <tr><td><a href="#preparation">Preparation</a></td><td>The versions, and a backup of your patches</td><td>5 min</td><td>Versions</td></tr>
                   <tr><td><a href="#test-1">1. Read every memory</a></td><td>Whether reading over USB works, and the effects of the 250 memories, to match with the Patch Memory List</td><td>15 min</td><td>1 backup file (.json)</td></tr>
-                  <tr><td><a href="#test-2">2. Load a patch experimentally</a></td><td>Whether one backed-up or supplied patch can be written and read back unchanged</td><td>10 min</td><td>Result and MIDI log if it fails</td></tr>
-                  <tr><td><a href="#test-3">3. Compare one parameter</a></td><td>Which raw bytes change when one pedal parameter changes</td><td>10 min per change</td><td>Before/after files and the value shown on the pedal</td></tr>
-                  <tr><td><a href="#test-4">4. Create and compare patches</a></td><td>The IDs and order of effects changed on the pedal itself</td><td>10 min per patch</td><td>Before/after .zptc files and the pedal settings</td></tr>
+                  <tr><td><a href="#test-package">2. Download the test package</a></td><td>All readable patches, raw memory bytes, pedal information and the MIDI log in one archive</td><td>1 min</td><td>1 ZIP file</td></tr>
+                  <tr><td><a href="#test-2">3. Load a patch experimentally</a></td><td>Whether one backed-up or supplied patch can be written and read back unchanged</td><td>10 min</td><td>Result and MIDI log if it fails</td></tr>
+                  <tr><td><a href="#test-3">4. Compare one parameter</a></td><td>Which raw bytes change when one pedal parameter changes</td><td>10 min per change</td><td>Before/after files and the value shown on the pedal</td></tr>
+                  <tr><td><a href="#test-4">5. Create and compare patches</a></td><td>The IDs and order of effects changed on the pedal itself</td><td>10 min per patch</td><td>Before/after .zptc files and the pedal settings</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><b>The short version:</b> preparation and check 1 take about 20 minutes. All four checks use only the MS-200D+, a USB data cable and a computer with Chrome or Edge. Check 1 alone would already tell us the most.</p>
+            <p><b>The short version:</b> preparation, check 1 and the test package take about 20 minutes. The first two checks use only the MS-200D+, a USB data cable and a computer with Chrome or Edge. The ZIP package gives us the most useful information without writing anything to the pedal.</p>
 
             <h2 id="preparation">What it would take</h2>
             <ul>
@@ -103,7 +104,11 @@
             </ol>
             <p>The memories of a pedal that was never changed hold the factory patches of the <a href="https://zoomcorp.com/media/documents/E_MS-200Dplus_Patchlist.pdf" target="_blank" rel="noreferrer">Patch Memory List</a>, so each effect in the file can be matched with its name. Memories you changed help too: tell us which ones, and which effects they hold.</p>
 
-            <h2 id="test-2">Check 2: load a patch experimentally</h2>
+            <h2 id="test-package">Check 2: download the read-only test package</h2>
+            <p><b>About 1 minute.</b> This is the preferred first test for a remote tester. After all memories have been read, press <b>Download test package (.zip)</b> in the <b>Backups</b> section. The package is created entirely in the browser and does not write to the pedal.</p>
+            <p>The ZIP contains a manifest with the firmware and memory information, the readable <code>.zptc</code> files, the complete raw memory bytes, a short README and the MIDI log from the reading session. Send us the ZIP as one file. Do not rename or edit its contents.</p>
+
+            <h2 id="test-2">Check 3: load a patch experimentally</h2>
             <p><b>About 10 minutes.</b> The experimental write mode is designed to test the USB write path, not to make the pedal generally editable.</p>
             <ol>
               <li>Read the memories and make a fresh backup of all of them.</li>
@@ -113,7 +118,7 @@
             </ol>
             <p>This is the complete patch-loading test: no iPhone, iPad or Handy Guitar Lab is needed. It does not prove that the Patch builder can generate valid MS-200D+ patches: that comes only after the format and parameters have been decoded.</p>
 
-            <h2 id="test-3">Check 3: compare one parameter</h2>
+            <h2 id="test-3">Check 4: compare one parameter</h2>
             <p><b>About 10 minutes per change.</b> This check can also be done without Handy Guitar Lab, using the controls on the pedal itself.</p>
             <ol>
               <li>Read and save a patch before changing anything.</li>
@@ -123,7 +128,7 @@
             </ol>
             <p>Change one value at a time. The first results are evidence about the format, not yet a promise that the builder understands that parameter.</p>
 
-            <h2 id="test-4">Check 4: create and compare patches</h2>
+            <h2 id="test-4">Check 5: create and compare patches</h2>
             <p><b>About 10 minutes per patch.</b> Disconnect the Pedal manager, use the MS-200D+ controls to make a patch with one or two effects, and save it in a sacrificial memory. Reconnect the manager and read the memory again.</p>
             <ol>
               <li>Download the patch from the manager and name it after the effects and their order, for example <code>EAGLE + KRAMPUS.zptc</code>.</li>
@@ -143,7 +148,7 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-11-28T18:35Z">Last update 28 November 2026 19:35 CET</time>
+      <time class="gh-updated" datetime="2026-11-29T16:46Z">Last update 29 November 2026 17:46 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal1-20261117"></script>

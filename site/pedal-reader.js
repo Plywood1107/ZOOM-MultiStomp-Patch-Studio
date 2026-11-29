@@ -38,6 +38,7 @@
   const effectLabel = id => id === 0 ? null : nameById.get(id) || `ID 0x${id.toString(16).padStart(8, '0')}`;
 
   let info = null, connected = false, reading = 0, selected = null;
+  let identity = null;
   const memories = new Map(); // number → { state: 'empty' | 'ok' | 'error', data, memory, patch, error }
   let fileBytes = null;
   let fileName = '';
@@ -60,6 +61,58 @@
     const a = Object.assign(document.createElement('a'), { href: url, download: fileName });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // A small store-only ZIP writer keeps the test package self-contained: no library or upload is needed.
+  function zipStore(entries) {
+    const encoder = new TextEncoder();
+    const chunks = [], central = [];
+    let offset = 0;
+    const dosTime = new Date();
+    const time = (dosTime.getHours() << 11) | (dosTime.getMinutes() << 5) | Math.floor(dosTime.getSeconds() / 2);
+    const date = ((dosTime.getFullYear() - 1980) << 9) | ((dosTime.getMonth() + 1) << 5) | dosTime.getDate();
+    const u16 = value => new Uint8Array([value & 0xff, value >>> 8 & 0xff]);
+    const u32 = value => new Uint8Array([value & 0xff, value >>> 8 & 0xff, value >>> 16 & 0xff, value >>> 24 & 0xff]);
+    const join = arrays => { const out = new Uint8Array(arrays.reduce((sum, part) => sum + part.length, 0)); let at = 0; for (const part of arrays) { out.set(part, at); at += part.length; } return out; };
+    for (const entry of entries) {
+      const name = encoder.encode(entry.name), data = entry.data instanceof Uint8Array ? entry.data : encoder.encode(entry.data);
+      if (name.length > 0xffff || data.length > 0xffffffff || offset > 0xffffffff) throw new Error('The test package is too large for this browser ZIP writer');
+      const crc = PEDALMIDI.crc32(data);
+      const local = join([new Uint8Array([0x50, 0x4b, 0x03, 0x04]), u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), name, data]);
+      chunks.push(local);
+      central.push(join([new Uint8Array([0x50, 0x4b, 0x01, 0x02]), u16(20), u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
+      offset += local.length;
+    }
+    const centralBytes = join(central);
+    return join([...chunks, centralBytes, new Uint8Array([0x50, 0x4b, 0x05, 0x06]), u16(0), u16(0), u16(entries.length), u16(entries.length), u32(centralBytes.length), u32(offset), u16(0)]);
+  }
+
+  function safeFileName(text, fallback) {
+    return String(text || fallback).replace(/[^A-Za-z0-9 _.-]/g, '').trim() || fallback;
+  }
+
+  function testPackage() {
+    if (!info || !identity || busy || !connected) return;
+    const entries = [];
+    const rows = [];
+    for (let n = 1; n <= info.count; n++) {
+      const m = memories.get(n);
+      const row = { memory: n, state: m?.state || 'not-read', crcOk: m?.crcOk ?? null, name: m?.patch?.name || null, effectIds: m?.patch?.ids || null, error: m?.error || null };
+      if (m?.data) entries.push({ name: `patches/memory-${String(n).padStart(3, '0')}.zptc`, data: m.data });
+      if (m?.memory) entries.push({ name: `raw-memory/memory-${String(n).padStart(3, '0')}.bin`, data: m.memory });
+      rows.push(row);
+    }
+    const at = new Date().toISOString();
+    const manifest = { format: `${PEDAL.id}-usb-test-package`, version: 1, readAt: at, app: location.href, pedal: PEDAL.id, identity, patchInfo: info, memories: rows };
+    const readme = `ZOOM MS-200D+ USB test package\n\nThis archive was created by the ZOOM MultiStomp Studio Pedal manager.\nIt is a read-only collection of data read from the pedal; the package creator did not write to the pedal.\n\nmanifest.json: pedal identity, firmware, memory geometry and per-memory status.\npatches/: readable PTCF/.zptc data returned by the pedal, without padding.\nraw-memory/: complete padded memory data returned by the pedal.\nmidi-log.txt: MIDI messages exchanged during this browser session.\n`;
+    entries.unshift({ name: 'README.txt', data: readme }, { name: 'manifest.json', data: JSON.stringify(manifest, null, 2) }, { name: 'midi-log.txt', data: log.join('\n') });
+    download(zipStore(entries), `${PEDAL.id}-usb-test-${at.slice(0, 10)}.zip`, 'application/zip');
+    status(`Test package downloaded: ${rows.filter(row => row.state === 'ok' || row.state === 'empty').length} memories included.`, 'ok');
+  }
+
+  function renderTestPackage() {
+    const button = $('#rd-test-package');
+    if (button) button.disabled = !connected || busy || !info || !identity || reading > 0;
   }
 
   // ---- memory list -----------------------------------------------------------------------------------
@@ -116,14 +169,16 @@
     renderWrite();
     const refresh = $('#rd-refresh');
     if (refresh) refresh.disabled = !on;
+    renderTestPackage();
   }
   async function readAll() {
     const run = ++reading;
     busy = true;
+    renderTestPackage();
     memories.clear();
     renderList();
     for (let n = 1; n <= info.count; n++) {
-      if (run !== reading || !connected) { busy = false; renderWrite(); return; }
+      if (run !== reading || !connected) { busy = false; renderWrite(); renderTestPackage(); return; }
       status(`Reading memory ${n} of ${info.count}…`);
       try {
         const r = await PEDALMIDI.readMemory(n, info);
@@ -138,8 +193,10 @@
     renderList();
     renderDetail();
     renderWrite();
+    if (run === reading) reading = 0;
     busy = false;
     renderWrite();
+    renderTestPackage();
     const bad = [...memories.values()].filter(m => m.state === 'error').length;
     status(`${info.count} memories read${bad ? `; ${bad} could not be read` : ''}. Nothing was written to the pedal.`, bad ? 'danger' : 'ok');
     try {
@@ -152,15 +209,18 @@
       status('Asking for MIDI access…');
       await listPorts();
       await PEDALMIDI.connect($('#rd-in').value, $('#rd-out').value);
+      log.splice(0);
+      showLog();
       status('Identifying the pedal…');
-      const id = await PEDALMIDI.identify();
+      identity = await PEDALMIDI.identify();
       await PEDALMIDI.editorOn();
       info = await PEDALMIDI.patchInfo();
-      $('#rd-facts').textContent = `firmware ${id.version} · MIDI model ${id.model} · ${info.count} memories`;
+      $('#rd-facts').textContent = `firmware ${identity.version} · MIDI model ${identity.model} · ${info.count} memories`;
       setConnected(true);
       readAll();
     } catch (error) {
       try { PEDALMIDI.disconnect(); } catch {}
+      identity = null;
       info = null;
       setConnected(false);
       status(`Could not connect: ${error.message}`, 'danger');
@@ -171,6 +231,7 @@
     try { await PEDALMIDI.editorOff(); } catch {}
     PEDALMIDI.disconnect();
     info = null;
+    identity = null;
     $('#rd-facts').textContent = '';
     setConnected(false);
     status('Not connected');
@@ -178,6 +239,7 @@
   $('#rd-disconnect').addEventListener('click', disconnect);
   $('#rd-reread').addEventListener('click', () => { if (connected && info) readAll(); });
   $('#rd-refresh')?.addEventListener('click', () => { if (connected && info) readAll(); });
+  $('#rd-test-package')?.addEventListener('click', testPackage);
   window.addEventListener('pagehide', () => { PEDALMIDI.editorOff().catch(() => {}); });
 
   // ---- backups (raw memories, kept in this browser) --------------------------------------------------
