@@ -249,6 +249,7 @@ const ZPTC = (() => {
     // empty: a cleared memory, only the BLANK slot
     if ((list.length < 1 && !spec.empty) || list.length > MAX_EFFECTS) throw new Error(`A patch holds 1 to ${MAX_EFFECTS} effects`);
     const warnings = [];
+    if (typeof PEDAL !== 'undefined' && PEDAL.targetEvidence === 'unknown') warnings.push('The target mask for this pedal has not been verified on hardware; treat this .zptc file as experimental.');
     const entries = spec._noBlank ? [] : [spec._slot0 ?? { on: true, id: 0, raw: [] }];
     for (const item of list) {
       const fx = item.id ? byId.get(parseInt(item.id, 16)) : byName.get(String(item.effect).toLowerCase());

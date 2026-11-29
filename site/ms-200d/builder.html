@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Build experimental two-effect ZOOM MS-200D+ patches in your browser with effect IDs and parameter maps imported from zoom-explorer. DSP limits and target encoding still need hardware verification." />
+    <link rel="canonical" href="https://zoommultistompstudio.tongatron.org/ms-200d/builder.html" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ZOOM MultiStomp Studio" />
+    <meta property="og:title" content="ZOOM MS-200D+ experimental patch builder | MultiStomp Studio" />
+    <meta property="og:description" content="Build experimental two-effect ZOOM MS-200D+ patches in your browser with effect IDs and parameter maps imported from zoom-explorer. DSP limits and target encoding still need hardware verification." />
+    <meta property="og:url" content="https://zoommultistompstudio.tongatron.org/ms-200d/builder.html" />
+    <meta property="og:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="ZOOM MultiStomp STUDIO: build patches, save presets, load to the pedal. A favorites list and the Patch Editor for the MS-60B+, MS-50G+ and MS-70CDR+, and effects lists for the MS-200D+, MS-80IR+ and MS-90LP+." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ZOOM MS-200D+ experimental patch builder | MultiStomp Studio" />
+    <meta name="twitter:description" content="Build experimental two-effect ZOOM MS-200D+ patches in your browser with effect IDs and parameter maps imported from zoom-explorer. DSP limits and target encoding still need hardware verification." />
+    <meta name="twitter:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>ZOOM MS-200D+ experimental patch builder | MultiStomp Studio</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=zoom84-20261118" />
+    <link rel="stylesheet" href="../theme.css?v=zoom48-20261027" />
+    <link rel="stylesheet" href="../fullscreen.css?v=fs43-20261118" />
+    <link rel="stylesheet" href="../audition.css?v=audition3-20261114" />
+      <script defer src="https://analytics.tongatron.org/script.js" data-website-id="b2709fd6-df71-4f36-9439-89654b04f57e"></script>
+  </head>
+  <body data-account-notice data-account-welcome>
+    <header class="gh-header fs-top">
+      <a class="gh-brand" href="./" aria-label="ZOOM MultiStomp Studio, effects">
+        <img src="../favicon.svg" alt="" width="24" height="24" />
+        <span class="gh-brand-name">ZOOM MultiStomp <span>STUDIO</span></span>
+      </a>
+      <nav class="fs-nav" aria-label="Sections">
+          <div class="fs-menu">
+            <span class="fs-menu-label" aria-hidden="true">Pedal:</span>
+            <button class="fs-menu-button" type="button" aria-expanded="false" aria-controls="pedal-menu" title="Change pedal"><span class="sr-only">Pedal: </span><span class="fs-menu-current">MS-200D+ drive</span> <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12.78 6.22a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 7.28a.75.75 0 0 1 1.06-1.06L8 9.94l3.72-3.72a.75.75 0 0 1 1.06 0Z"/></svg></button>
+            <ul class="fs-menu-list" id="pedal-menu" hidden>
+              <li><a href="../ms-60b/">MS-60B+ bass</a></li>
+              <li><a href="../ms-50g/builder.html">MS-50G+ guitar <span class="Label">Beta</span></a></li>
+              <li><a href="../ms-70cdr/builder.html">MS-70CDR+ spatial <span class="Label">Testing</span></a></li>
+              <li><a href="./" aria-current="true">MS-200D+ drive <span class="Label">Beta</span></a></li>
+              <li><a href="../ms-80ir/">MS-80IR+ amp <span class="Label">Beta</span></a></li>
+              <li><a href="../ms-90lp/">MS-90LP+ looper <span class="Label">Beta</span></a></li>
+            </ul>
+          </div>
+          <a href="./">Effects</a>
+          <a href="builder.html" aria-current="page">Patch builder</a>
+          <a href="pedal-manager.html">Pedal manager</a>
+      </nav>
+      <span class="Label Label--attention fs-fw" title="Experimental: target mask and DSP load still need hardware verification">Experimental builder</span>
+      <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
+    </header>
+
+    <div class="fs-editbar"><div class="pedal-edit-bar" id="pedal-edit-bar" role="status" hidden></div></div>
+
+    <main class="fs-main fs-builder">
+      <section class="Box fs-pane side-box library builder-mine" aria-labelledby="library-title">
+        <div class="library-head">
+          <h2 class="Box-title" id="library-title">My patches <span class="Counter" id="library-count">0</span> <span class="Label account-local" title="Sign in to keep your patches in your account">Saved in this browser only</span></h2>
+          <div class="library-actions">
+            <button class="btn btn-sm btn-primary" id="clear-chain" title="Start an empty patch in the editor">Create new patch</button>
+            <button class="btn btn-sm" id="compare-open" title="Compare two patches side by side" disabled>Compare</button>
+            <label class="btn btn-sm" for="import-files">Import</label>
+            <button class="btn btn-sm" id="export-library" title="Download all saved patches as a .json file">Backup</button>
+          </div>
+        </div>
+        <label class="gh-search library-search" for="library-query">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10.68 11.74a6 6 0 1 1 .98-.98l3.04 3.04a.75.75 0 1 1-1.06 1.06ZM7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/></svg>
+          <input id="library-query" type="search" aria-label="Search My patches" placeholder="Search My patches" autocomplete="off" spellcheck="false" />
+        </label>
+        <ul class="library-list fs-pane-body" id="library-list" tabindex="0" aria-label="My patches"></ul>
+        <input type="file" id="import-files" accept=".zptc,.json,application/json" multiple hidden />
+      </section>
+
+      <section class="Box fs-pane builder-chain" aria-labelledby="chain-title">
+        <div class="Box-header">
+          <h2 class="Box-title" id="chain-title">Chain <span class="muted" id="chain-count">0 / 2</span></h2>
+          <div class="toolbar-right">
+            <button class="btn btn-sm" id="undo" aria-label="Undo" title="Undo (Ctrl/⌘ + Z)" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 1.22a.75.75 0 0 1 0 1.06L2.56 3.44H9A5.25 5.25 0 0 1 9 13.94H6a.75.75 0 0 1 0-1.5h3a3.75 3.75 0 0 0 0-7.5H2.56l1.16 1.16a.75.75 0 0 1-1.06 1.06L.22 4.22a.75.75 0 0 1 0-1.06l2.44-2.44a.75.75 0 0 1 1.06 0Z"/></svg><span>Undo</span></button>
+            <button class="btn btn-sm btn-icon" id="redo" aria-label="Redo" title="Redo (Shift + Ctrl/⌘ + Z)" disabled><svg class="flip" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 1.22a.75.75 0 0 1 0 1.06L2.56 3.44H9A5.25 5.25 0 0 1 9 13.94H6a.75.75 0 0 1 0-1.5h3a3.75 3.75 0 0 0 0-7.5H2.56l1.16 1.16a.75.75 0 0 1-1.06 1.06L.22 4.22a.75.75 0 0 1 0-1.06l2.44-2.44a.75.75 0 0 1 1.06 0Z"/></svg></button>
+            <label class="btn btn-sm" for="import-files" title="Import .zptc patches from Handy Guitar Lab or a .json backup">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path fill="currentColor" d="M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z"/></svg>
+              <span>Import</span>
+            </label>
+            <button class="btn btn-sm" id="add-effect">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"/></svg>
+              <span>Add effect</span>
+            </button>
+            <a class="btn btn-sm" href="tones.html" title="Starting chains by style and by bassist">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+              <span>Tone ideas</span>
+            </a>
+          </div>
+        </div>
+        <div class="fs-pane-body" tabindex="0" aria-label="Chain">
+          <div class="signal-end">INPUT</div>
+          <ol class="chain-list" id="chain-list"></ol>
+          <div class="signal-end signal-end--out">OUTPUT</div>
+        </div>
+      </section>
+
+      <div class="fs-col builder-mid">
+        <div class="Box fs-pane side-box patch-box" data-collapsible-panel="patch">
+          <div class="Box-header"><h2 class="Box-title" id="patch-title">Patch</h2><button class="btn btn-sm btn-icon btn-invisible box-collapse" type="button" data-collapse="patch" aria-controls="patch-panel-body" aria-expanded="true" aria-label="Collapse Patch" title="Collapse Patch"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.22 5.22a.75.75 0 0 1 1.06 0L8 8.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 6.28a.75.75 0 0 1 0-1.06Z"/></svg></button></div>
+          <div class="fs-pane-body side-box-body" id="patch-panel-body">
+            <div class="patch-name-row">
+              <label class="field patch-name-field">
+                <span class="field-label">Patch name</span>
+                <input class="form-control" id="patch-name" maxlength="28" autocomplete="off" spellcheck="false" placeholder="e.g. FUNK SLAP" />
+              </label>
+              <button class="btn btn-sm" id="save-patch" title="Save to My patches (Ctrl/⌘ + S)">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 2.75C3 1.784 3.784 1 4.75 1h6.5c.966 0 1.75.784 1.75 1.75v11.5a.75.75 0 0 1-1.227.579L8 11.722l-3.773 3.107A.751.751 0 0 1 3 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.91l3.023-2.489a.75.75 0 0 1 .954 0l3.023 2.49V2.75a.25.25 0 0 0-.25-.25Z"/></svg>
+                <span id="save-label">Save</span>
+              </button>
+            </div>
+
+            <div class="field">
+              <div class="field-label field-label--row"><span>DSP load</span><strong id="dsp-total">0%</strong></div>
+              <div class="dsp-stack" id="dsp-stack" aria-hidden="true"></div>
+              <ul class="dsp-legend" id="dsp-legend"></ul>
+            </div>
+
+            <div class="field" id="r-out-field" hidden title="R OUT POSITION is stored in the patch PRM2 data.">
+              <div class="field-label field-label--row"><label for="r-out-position">R OUT POSITION</label><select class="form-control form-control--sm" id="r-out-position"></select></div>
+            </div>
+
+            <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
+
+            <div class="save-row">
+              <button class="btn btn-sm" id="download" disabled>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path fill="currentColor" d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>
+                Download .zptc
+              </button>
+            </div>
+            <div class="save-info" id="save-info">
+              <div class="save-status" id="save-status" aria-live="polite"></div>
+              <button class="btn btn-sm btn-invisible" id="save-as-new">Save as new</button>
+            </div>
+            <section class="live-mode" id="live-mode" aria-labelledby="live-mode-title" hidden>
+              <div class="field-label field-label--row"><span id="live-mode-title">Live mode <span class="Label Label--attention" title="Not tested on an MS-200D+">unverified</span></span></div>
+              <p class="field-hint">When enabled, parameter and ON/OFF changes are sent immediately to the patch currently loaded in the pedal's edit buffer, not to a stored memory. Effect order, replacements and the patch name still use the normal Send action.</p>
+              <p class="field-hint">Experimental patch controls: these commands are sent to the edit buffer only and have not been verified on every pedal or firmware.</p>
+              <div class="live-patch-controls" aria-label="Experimental live patch controls">
+                <label class="field"><span class="field-label">Tempo (BPM)</span><input class="form-control form-control--sm" id="live-tempo" type="number" min="40" max="300" step="1" value="120" /></label>
+                <button class="btn btn-sm" id="live-tempo-send" type="button">Send tempo</button>
+                <label class="field"><span class="field-label">Routing</span><select class="form-control form-control--sm" id="live-routing"><option value="0">Series</option><option value="1">Parallel</option><option value="2">Alternate</option></select></label>
+                <button class="btn btn-sm" id="live-routing-send" type="button">Send routing</button>
+                <label class="field"><span class="field-label">R OUT position</span><select class="form-control form-control--sm" id="live-r-out"><option value="0">End</option><option value="1">Before effect 1</option><option value="2">Between effects 1–2</option><option value="3">Between effects 2–3</option><option value="4">Between effects 3–4</option><option value="5">Between effects 4–5</option><option value="6">Between effects 5–6</option></select></label>
+                <button class="btn btn-sm" id="live-r-out-send" type="button">Send R OUT</button>
+                <label class="field"><span class="field-label">Current effect</span><select class="form-control form-control--sm" id="live-effect-slot"></select></label>
+                <button class="btn btn-sm" id="live-effect-send" type="button">Select effect</button>
+                <span class="field-label live-tuner-label">Tuner</span><button class="btn btn-sm" id="live-tuner-on" type="button">On</button><button class="btn btn-sm" id="live-tuner-off" type="button">Off</button>
+                <button class="btn btn-sm" id="live-refresh-status" type="button">Refresh pedal status</button><span class="field-hint live-pedal-position" id="live-pedal-position" role="status"></span>
+              </div>
+              <div class="save-row live-mode-actions">
+                <button class="btn btn-sm btn-primary" id="live-connect" type="button">Connect pedal</button>
+                <button class="btn btn-sm" id="live-load" type="button" hidden>Load current patch</button>
+                <button class="btn btn-sm btn-primary" id="live-save" type="button" hidden>Save changes to My patches</button>
+                <button class="btn btn-sm btn-invisible" id="live-disconnect" type="button" hidden>Disconnect</button>
+                <span class="usb-status" id="live-status" role="status">Off</span>
+              </div>
+            </section>
+            <section class="audition-mode" id="audition-mode" aria-labelledby="audition-title" hidden>
+              <div class="audition-heading">
+                <div class="field-label field-label--row"><span id="audition-title">Pedal audition <span class="Label Label--attention">beta</span></span><span class="audition-state" id="audition-state" role="status">Stopped</span></div>
+                <div class="audition-feedback" role="note"><span><b>It works for me.</b> I hear a hum in my setup, probably from my cables. If you test it, please send feedback.</span><button class="btn btn-sm" type="button" data-report="feedback" data-intro="Tell us how Pedal audition worked for you. Your message goes straight to Telegram." data-message="I tested Pedal audition. It works for me; I hear a hum that seems to come from my cables.">Send feedback</button></div>
+              </div>
+              <p class="field-hint">Play a clean bass loop from the computer into the pedal. The browser cannot hear the pedal output: listen from the pedal output or your headphone amp.</p>
+              <div class="audition-routing" aria-label="Audio connections">
+                <div><span class="audition-routing-num">1</span><span><b>Computer OUT</b><small>to pedal INPUT</small></span></div>
+                <div><span class="audition-routing-num">2</span><span><b>Pedal OUTPUT</b><small>to headphones or headphone amp</small></span></div>
+                <div><span class="audition-routing-num">3</span><span><b>USB</b><small>optional: MIDI control only</small></span></div>
+              </div>
+              <div class="audition-controls">
+                <label class="field audition-loop-field"><span class="field-label">Reference loop</span><select class="form-control" id="audition-loop"></select></label>
+                <div class="audition-buttons">
+                  <button class="btn btn-sm btn-primary" id="audition-play" type="button">Play loop</button>
+                  <button class="btn btn-sm" id="audition-stop" type="button" disabled>Stop</button>
+                </div>
+                <label class="field audition-volume-field"><span class="field-label">Computer output level <output id="audition-volume-value">−18 dB</output></span><input id="audition-volume" type="range" min="-40" max="0" step="1" value="-18" /></label>
+              </div>
+              <div class="audition-file-row">
+                <label class="btn btn-sm" for="audition-file">Use local audio file</label>
+                <input id="audition-file" type="file" accept="audio/*" hidden />
+                <span class="field-hint" id="audition-file-name">Built-in bass sample</span>
+              </div>
+              <p class="audition-source" id="audition-source" role="note"></p>
+              <p class="audition-warning">Start with the computer and pedal output volumes low. A computer headphone output can be hotter than a bass signal.</p>
+            </section>
+          </div>
+        </div>
+        <section class="Box fs-pane advice" id="advice" aria-labelledby="advice-title" data-collapsible-panel="advice">
+          <div class="Box-header">
+            <h2 class="Box-title" id="advice-title">Advice <span class="Counter" id="advice-count">0</span></h2><button class="btn btn-sm btn-icon btn-invisible box-collapse" type="button" data-collapse="advice" aria-controls="advice-panel-body" aria-expanded="true" aria-label="Collapse Advice" title="Collapse Advice"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.22 5.22a.75.75 0 0 1 1.06 0L8 8.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 6.28a.75.75 0 0 1 0-1.06Z"/></svg></button>
+          </div>
+          <div class="fs-pane-body" id="advice-panel-body" tabindex="0" aria-label="Advice">
+            <ul class="notices" id="notices" aria-live="polite"></ul>
+            <div class="advice-body" id="advice-body">
+              <details class="advice-prefs" id="advice-prefs">
+                <summary>My preferences <span class="Counter" id="advice-prefs-count">0</span></summary>
+                <p class="field-hint">Pin choices you make on purpose: the matching advice stays hidden.</p>
+                <div id="advice-prefs-list"></div>
+              </details>
+              <details class="advice-prefs" id="advice-packs">
+                <summary>Rule packs <span class="Counter" id="advice-packs-count">0</span></summary>
+                <p class="field-hint">Add your own advice rules from a <code>.json</code> file, or share yours. Every rule must cite a source. <button class="clear-link" id="pack-example">Download an example</button></p>
+                <div id="advice-packs-list"></div>
+                <button class="btn btn-sm btn-primary" id="pack-new">New rule pack</button>
+                <label class="btn btn-sm" for="pack-files">Import rule pack</label>
+                <input type="file" id="pack-files" accept=".json,application/json" multiple hidden />
+              </details>
+              <div class="advice-output" id="advice-output" role="group" aria-label="Where do you plug in?"></div>
+              <div class="advice-filters" id="advice-filters" role="group" aria-label="Show"></div>
+              <ul class="advice-list" id="advice-list" aria-live="polite"></ul>
+              <div class="advice-foot" id="advice-foot"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="drop-overlay" id="drop-overlay" aria-hidden="true"><span>Drop <code>.zptc</code> or <code>.json</code> files to import them</span></div>
+
+    <footer class="fs-status">
+      <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
+      <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
+      <a href="../privacy.html">Privacy</a>
+      <time class="gh-updated" datetime="2026-11-29T17:28Z">Last update 29 November 2026 18:28 CET</time>
+    </footer>
+
+    <dialog class="Overlay" id="picker" aria-labelledby="picker-title">
+      <div class="Overlay-header">
+        <h2 class="Overlay-title" id="picker-title">Add effect</h2>
+        <button class="btn btn-sm btn-icon btn-invisible" id="picker-close" aria-label="Close" title="Close (Esc)">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+        </button>
+      </div>
+      <div class="picker-search">
+        <label class="gh-search" for="picker-query">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10.68 11.74a6 6 0 0 1-7.92-8.98 6 6 0 0 1 8.98 7.92l3.04 3.04a.75.75 0 0 1-1.06 1.06ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"/></svg>
+          <input id="picker-query" type="search" aria-label="Search effects" placeholder="Search names and descriptions" autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="picker-cats" id="picker-cats"></div>
+      </div>
+      <ul class="picker-list" id="picker-list"></ul>
+    </dialog>
+
+    <dialog class="Overlay Overlay--small" id="add-choice" aria-labelledby="add-choice-title">
+      <div class="Overlay-header">
+        <h2 class="Overlay-title" id="add-choice-title">Add effect</h2>
+        <button class="btn btn-sm btn-icon btn-invisible" data-choice="cancel" aria-label="Close" title="Close (Esc)">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+        </button>
+      </div>
+      <div class="Overlay-body add-choice-body" id="add-choice-body"></div>
+    </dialog>
+
+    <dialog class="Overlay pack-editor" id="pack-editor" aria-labelledby="pack-editor-title">
+      <div class="Overlay-header">
+        <h2 class="Overlay-title" id="pack-editor-title">New rule pack</h2>
+        <button class="btn btn-sm btn-icon btn-invisible" id="pack-editor-close" aria-label="Close" title="Close (Esc)">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+        </button>
+      </div>
+      <div class="Overlay-body" id="pack-editor-body"></div>
+      <div class="pe-footer">
+        <div class="pe-errors" id="pack-editor-errors" role="alert" hidden></div>
+        <div class="pe-actions"><button class="btn" id="pack-editor-cancel">Cancel</button><button class="btn btn-primary" id="pack-editor-save">Save pack</button></div>
+      </div>
+    </dialog>
+
+    <dialog class="Overlay compare-dialog" id="compare" aria-labelledby="compare-title">
+      <div class="Overlay-header">
+        <h2 class="Overlay-title" id="compare-title">Compare patches</h2>
+        <button class="btn btn-sm btn-icon btn-invisible" id="compare-close" aria-label="Close" title="Close (Esc)">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+        </button>
+      </div>
+      <div class="compare-pick">
+        <label>A <select id="compare-a" class="btn"></select></label>
+        <label>B <select id="compare-b" class="btn"></select></label>
+      </div>
+      <div class="Overlay-body compare-body" id="compare-body"></div>
+    </dialog>
+
+    <script src="pedal.js?v=pedal3-20261129"></script>
+    <script src="../fullscreen.js?v=fs41-20261117"></script>
+    <script src="effects-data.js?v=fx1-20261117"></script>
+    <script src="firmware-data.js?v=zoomexplorer1-20261129"></script>
+    <script src="../pedal-midi.js?v=zoom25-20261031"></script>
+    <script src="../library-merge.js?v=zoom29-20261028"></script>
+    <script src="../patch-link.js?v=zoom25-20261117"></script>
+    <script src="../zptc.js?v=zoom51-20261129"></script>
+    <script src="../patch-text.js?v=patchtext2-20261117"></script>
+    <script src="../advice-engine.js?v=advice5-20261104"></script>
+    <script src="../rule-packs.js?v=zoom24-20261026"></script>
+    <script src="advice-rules.js?v=advice5-20261104"></script>
+    <script src="../rule-pack-editor.js?v=zoom24-20261026"></script>
+    <script src="../dialogs.js?v=dialogs2-20261104"></script>
+    <script src="../builder.js?v=zoom76-20261129"></script>
+    <script src="../audition.js?v=audition3-20261114"></script>
+    <script src="../account.js?v=zoom63-20261120"></script>
+    <script src="../report.js?v=report8-20261123"></script>
+    <script src="../pwa.js?v=zoom29-20261114"></script>
+  </body>
+</html>

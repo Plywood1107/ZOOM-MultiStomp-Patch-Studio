@@ -30,7 +30,8 @@ const catalog = EFFECTS_DATA.map(([name, category, , description, , params], ind
 }));
 const color = fx => CATEGORIES[fx.category].color;
 const categoryLabel = fx => `<span class="Label Label--cat" style="--c:${color(fx)}">${CATEGORIES[fx.category].label}</span>`;
-const pct = n => `${n.toFixed(1)}%`;
+const dspUnknown = Boolean(PEDAL.dspPending);
+const pct = n => dspUnknown ? 'unknown' : `${n.toFixed(1)}%`;
 const dspLevel = dsp => dsp < 10 ? 'low' : dsp < 20 ? 'mid' : dsp < 40 ? 'high' : 'max';
 const totalDsp = () => state.effects.reduce((s, slot) => s + catalog[slot.index].dsp, 0);
 
@@ -611,7 +612,7 @@ function renderSummary() {
   }
   const totalEl = $('#dsp-total');
   totalEl.textContent = pct(total);
-  totalEl.dataset.level = total > 100 ? 'over' : total > 95 ? 'near' : 'ok';
+  totalEl.dataset.level = dspUnknown ? 'near' : total > 100 ? 'over' : total > 95 ? 'near' : 'ok';
   const rOutField = $('#r-out-field');
   const rOutValue = $('#r-out-position');
   if (rOutField && rOutValue) {
@@ -632,6 +633,7 @@ function renderSummary() {
   }).join('') + (state.effects.length ? `<li class="free"><span class="dot"></span><span class="name">Free</span><span class="val">${pct(Math.max(0, 100 - total))}</span></li>` : '');
 
   const notices = [];
+  if (dspUnknown) notices.push(['attention', 'DSP load is not verified for this pedal; the builder cannot guarantee that a two-effect patch fits.', 'The effect IDs and parameter maps come from zoom-explorer, but processor percentages still need to be read from a real MS-200D+.']);
   const nameOk = state.name.trim() && ZPTC.NAME_CHARS.test(state.name);
   if (!state.effects.length) notices.push(['muted', 'Add at least one effect.']);
   if (!state.name.trim()) notices.push(['muted', 'Give the patch a name.']);
